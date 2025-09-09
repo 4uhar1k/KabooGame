@@ -64,36 +64,13 @@ class KabooBoardGameScene(val rootService: RootService): BoardGameScene(), Refre
         font = Font(size = 38)
     )
 
-    private val newStack = LabeledStackView(posX = 800, posY = 100 ).apply {
-        onMouseClicked = {
-            //rootService.currentGame?.let { game ->
-                //rootService.playerService.drawCard(false)
-            //}
-        }
-    }
+    private val newStack = LabeledStackView(posX = 800, posY = 100 )
 
     /**
      * if a player has a hand card, that means that he wants to discard the card
      * if not, he wants to pick a card from discard pile
      */
-    private val usedStack = LabeledStackView(posX = 1000, posY = 100).apply {
-        onMouseClicked = {
-            val game = rootService.currentGame
-            checkNotNull(game) { "No game found." }
-            val currentPlayer = game.currentPlayer
-            checkNotNull(currentPlayer) {"No current player found."}
-            if (currentPlayer.hand == null)
-            {
-                rootService.playerService.drawCard(true)
-            }
-            else{
-                rootService.currentGame?.let { game ->
-                    rootService.playerService.discard()
-                }
-            }
-
-        }
-    }
+    private val usedStack = LabeledStackView(posX = 1000, posY = 100)
 
     private val nextTurnButton = Button(
         width = 350, height = 75,
@@ -166,6 +143,7 @@ class KabooBoardGameScene(val rootService: RootService): BoardGameScene(), Refre
         val currentPlayer = game.currentPlayer
         checkNotNull(currentPlayer)
         newStack.onMouseClicked = {}
+        usedStack.onMouseClicked = {}
         player1TopLeft.onMouseClicked = {}
         player1TopRight.onMouseClicked = {}
         player1BottomLeft.onMouseClicked = {}
@@ -319,6 +297,23 @@ class KabooBoardGameScene(val rootService: RootService): BoardGameScene(), Refre
         val currentPlayerHand = currentPlayer.hand
         checkNotNull(currentPlayerHand) {"No current player's hand card found."}
         nextTurnButton.isVisible = false
+        usedStack.apply{
+            onMouseClicked = {
+                val game = rootService.currentGame
+                checkNotNull(game) { "No game found." }
+                val currentPlayer = game.currentPlayer
+                checkNotNull(currentPlayer) {"No current player found."}
+                if (currentPlayer.hand == null)
+                {
+                    rootService.playerService.drawCard(true)
+                }
+                else{
+                    rootService.currentGame?.let { game ->
+                        rootService.playerService.discard()
+                    }
+                }
+            }
+        }
         if (discardable){
             game.newStack.push(currentPlayerHand)
 
