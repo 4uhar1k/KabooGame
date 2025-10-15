@@ -280,6 +280,14 @@ class KabooBoardGameScene(val rootService: RootService): BoardGameScene(), Refre
                 rootService.playerService.knock() }
 
         }
+        player1TopLeft.onMouseClicked = {}
+        player1TopRight.onMouseClicked = {}
+        player1BottomLeft.onMouseClicked = {}
+        player1BottomRight.onMouseClicked = {}
+        player2TopLeft.onMouseClicked = {}
+        player2TopRight.onMouseClicked = {}
+        player2BottomLeft.onMouseClicked = {}
+        player2BottomRight.onMouseClicked = {}
     }
 
     /**
@@ -694,6 +702,8 @@ class KabooBoardGameScene(val rootService: RootService): BoardGameScene(), Refre
             logLabel.text = "$winnerMessage is a winner!"
         else
             logLabel.text = "It's a draw!"
+        player1TopLeft.isDisabled = true
+        player2TopLeft.isDisabled = true
     }
 
     /**
